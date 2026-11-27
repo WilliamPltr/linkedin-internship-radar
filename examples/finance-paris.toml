@@ -1,0 +1,139 @@
+# Profile actually used from November 2026: finance internships (M&A, private equity, asset management,
+# private banking, markets) in Paris, starting January 2027.
+# Every query below was measured with `radar probe`; the numbers come from docs/search-playbook.md.
+#   cp examples/finance-paris.toml config.local.toml   then set [email] to and adapt the rest.
+
+[email]
+to = "you@example.com"
+
+[search]
+# FAST LANE: the broad queries that found the most leads. 3 of them per run, in turn.
+fast_queries = [
+  "stagiaire M&A",                 # 4 distinct leads in one week-long search, the best single query
+  "stagiaire private equity",
+  "stagiaire asset management",    # 3 leads / week
+  "stagiaire banque privée",
+  "offre de stage desk",           # trading-desk interns titling "OFFRE DE STAGE": 2 desk offers out of 2 candidates
+  "ca-cib.com",                    # LinkedIn search indexes e-mail addresses: see the playbook
+  "stagiaire trade finance",
+]
+# ROTATION: narrower queries, one slot per run.
+queries = [
+  "stagiaire analyste M&A",
+  "stagiaire M&A janvier 2027",    # 3 leads / week
+  "stagiaire analyste private equity",
+  "stage analyste asset management",
+  "recherche son prochain stagiaire",   # the intern who recruits their own successor
+  "recherche son futur stagiaire",
+  "stage XVA",
+  "offre de stage assistant trader",
+]
+
+[filter]
+role_terms = ["stagiaire", "stagiaires", "intern", "interns", "internship", "internships",
+  "off-cycle", "off cycle", "offcycle", "summer analyst", "summer analysts", "summer associate", "summer program",
+  "alternance", "alternant", "alternante", "alternants", "apprenti", "apprentie", "apprentissage", "spring week",
+  "graduate program", "graduate programme", "trainee", "praktikum"]
+# "stage" alone is ambiguous in English ("early stage"): only in French constructions.
+role_regex = [
+  "\\b(mon|ma|notre|son|sa) (futur\\(?e?\\)?\\s+)?(remplacant|remplacante|remplacant\\(e\\)|successeur|successeure|releve)\\b",
+  "\\b(my|our) (replacement|successor)\\b",
+  "\\breplace me\\b",
+  "\\b(un|une|en|du|le|les|des|de|ce|mon|ma|notre|votre|ton|son|offre de|offres de|propose un|cherche un) stages?\\b",
+  "\\bstages? (de|d'|d’|en|a|au|aux|chez|off|pour|ou|longue|courte|cesure|fin)\\b",
+  "\\bstages? ?[:(\\-–]",
+]
+field_terms = ["m&a", "fusion", "acquisition", "private credit", "private debt", "dette", "private equity",
+  "capital-invest", "capital invest", "private bank", "banque privee", "wealth", "fortune", "patrimoine",
+  "sales", "trading", "trader", "marches", "markets", "asset manag", "gestion d'actifs", "investment bank",
+  "banque d'affaires", "banque d’affaires", "corporate finance", "leveraged", "restructuring", "credit", "equity",
+  "fund", "fonds", "finance", "banking", "banque",
+  "quant", "xva", "produits structures", "structured product", "structuration", "derive", "derivative",
+  "middle office", "front office", "risque de marche", "risques de marche", "market risk", "capital markets",
+  "marches de capitaux", "salle des marches", "fixed income", "obligataire", "taux", "equity research"]
+# An address at one of these domains in a post is enough to reach the LLM: people almost never write
+# a bank address in a post except to say "send your CV to firstname.lastname@bank.com".
+email_domains = [
+  # banks, brokers, asset managers
+  "bnpparibas", "bnpp", "sgcib", "socgen", "societegenerale", "ca-cib", "credit-agricole", "lcl.fr", "bpce",
+  "cic.fr", "bpifrance", "lazard", "rothschildandco", "rothschild", "gs.com", "goldmansachs", "jpmorgan", "jpmchase",
+  "morganstanley", "bofa", "baml", "citi.com", "barclays", "hsbc", "db.com", "ubs.com", "pictet", "lombardodier",
+  "ubp.ch", "ubp.com", "mirabaud", "edr.com", "juliusbaer", "vontobel", "efgbank", "bordier", "reyl", "syzgroup",
+  "oddo-bhf", "oddo", "kepler-cheuvreux", "keplercheuvreux", "exane", "amundi", "axa-im", "carmignac",
+  "edram", "edmond-de-rothschild", "degroofpetercam", "nomura", "mizuho", "macquarie", "jefferies", "bbva",
+  "tsaf", "tradition.com", "tpicap", "indosuez", "ca-indosuez", "banquetransatlantique", "neuflize",
+  "groupama-am", "ofi-invest", "pimco", "blackrock", "mfs", "lfde", "sienna-im", "mirova",
+  # M&A advisory
+  "evercore", "perella", "centerview", "moelis", "houlihan", "dc-advisory", "clearwater", "alantra", "messier", "cambon",
+  "lazard-freres",
+  # private equity, private debt, infrastructure
+  "tikehau", "tikehaucapital", "ardian", "eurazeo", "wendel", "pai.com", "paipartners", "apax", "cvc.com", "kkr",
+  "blackstone", "astorg", "bridgepoint", "ikpartners", "montefiore", "keensight", "anderapartners", "andera", "siparex",
+  "abenex", "naxicap", "weinbergcapital", "capza", "omnescapital", "sagard", "fivearrows", "lbofrance", "latour-capital",
+  "activacapital", "initiative-finance", "cathaycapital", "seven2", "chequerscapital", "parquest", "qualium",
+  "ui-gestion", "antin-ip", "meridiam", "infraviacapital", "turennegroupe", "equistone", "isatis", "idinvest", "azulis",
+  "edify", "unexo", "kartesia", "muzinich", "arcmont", "pemberton", "cinven", "permira", "eqtgroup", "carlyle",
+  "tpg.com", "baincapital", "adventinternational", "warburgpincus", "partnersgroup", "hgcapital", "triton-partners",
+  "nordiccapital", "montagu", "charterhouse", "aresmgmt", "apollo.com", "brookfield", "generalatlantic",
+  "hellmanfriedman", "capvis", "unigestion", "lgt.com", "lgt.ch", "bluebay",
+  # family offices and family holdings
+  "agache", "aglae", "lcatterton", "groupe-artemis", "artemis.fr", "peugeot-invest", "creadev", "tethys", "h51", "exor",
+  "gbl.be", "sofina", "kirkbi", "kinnevik", "investorab", "merieux", "fimalac", "otium", "decaux-frere",
+]
+# Candidates and personal announcements, dropped before the LLM. Checked on 61 real posts: 8 noise posts
+# removed, 0 real lead lost.
+exclude_regex = [
+  "\\bje (re)?cherche (un|mon|une) (stage|alternance|internship)",
+  "\\ba la recherche d'?\\s?(un|une|mon) (stage|alternance)\\b",
+  "\\ben recherche (de|d'un) (stage|alternance)\\b",
+  "\\brecherche de stage\\b",
+  "\\b(looking|searching) for (an? |my )?(summer |off-cycle )?internship",
+  "\\bseeking (an? )?(summer |off-cycle )?internship",
+  "\\bopen to (internship|work)",
+  "\\b(i('| ha)ve|i) accepted (an|the|a) offer",
+  "\\bhappy to (share|announce) that i\\b",
+  "\\bexcited to (share|announce) that i\\b",
+  "\\bj'ai (le plaisir|la joie) (de vous annoncer|d'annoncer) que (je|j')",
+  "\\bje rejoins\\b",
+  "\\bi'?m (thrilled|excited|happy) to (join|start)",
+  "\\baidez[- ](moi|le|la)\\b",
+  "\\bmobilisons[- ]nous\\b",
+]
+
+[scoring]
+threshold = 30
+language = "English"
+profile = """
+Business-school student looking for a FINANCE INTERNSHIP for 2027 (gap-year internship, 6-month off-cycle,
+summer internship or final-year internship). Allowed to work in France and Switzerland, NOT in the UK without
+visa sponsorship.
+"""
+# Additive rubric. The two caps (third-party relays <= 20, outside finance <= 15) matter most: without them,
+# HR or engineering offers posted by a Paris manager reached 40 (40 + 15 + 15 - 30) and were e-mailed.
+criteria = """
+Indicative rubric (add up, clamp to 0-100):
+- A real internship / off-cycle / summer offer posted by a recruiter, a team member or the company: base 40.
+  If it is NOT an offer ("I joined X", "I start my internship", congratulations, training or coaching ads,
+  educational content, a candidate looking for an internship, senior permanent roles only): score <= 15.
+- Author: the point is to be among the first to contact the PERSON who hires.
+  Author is a member of the hiring team, a manager, a partner or an in-house recruiter (see their headline): +15.
+  Relayed by a third party (job board page, aggregator, "radar", job influencer, coach, journalist, school,
+  external recruitment firm without details): score <= 20 whatever the rest.
+- Field: M&A / investment banking, private credit / private debt, private equity, private banking / wealth
+  management, sales & trading, asset management, and bank market jobs (structured products, structuring,
+  derivatives, quant research, XVA / market risk, markets middle and front office, fixed income): +20.
+  Close finance (corporate finance, restructuring, leveraged finance, equity research, transaction services): +10.
+  Outside finance (HR, sales/SDR, marketing, engineering, data/IT, communication, pure accounting...): score <= 15
+  whatever the rest (a cap, like relays).
+- A CURRENT intern recruiting their successor for their team or desk ("the desk is looking for its next intern,
+  CV to my address") counts as a team member (+15), even if their headline says student.
+- Location: Paris or France +15; Geneva, Zurich or Switzerland +15; Luxembourg/Monaco +8; London/UK -10, unless
+  visa sponsorship is explicitly mentioned: +5; any other country: score <= 20 whatever the rest; unknown: 0.
+- Period compatible with 2027 (starts in 2027, or the 2027 campaign is open): +10; starts before the end of 2026
+  or already filled: -15; unknown: 0.
+- Direct contact (e-mail) or application link: +10. A current or former intern recruiting their successor,
+  especially with one or more professional addresses of the bank or fund (e.g. @ca-cib.com, @bnpparibas.com):
+  the most valuable lead, +10 more (on top of "team member").
+- Work-study / apprenticeship only (no internship): -10.
+- Freshness: under 6 h: +5.
+"""

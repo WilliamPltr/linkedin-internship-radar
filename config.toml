@@ -1,0 +1,81 @@
+# Engine defaults. Do not put your search here: copy a profile from examples/ to config.local.toml,
+# which is merged on top of this file (tables key by key, lists replaced). Both are re-read on every run.
+
+[browser]
+locale = "fr-FR"                         # UI language of the browser (LinkedIn answers in it)
+accept_language = "fr-FR,fr;q=0.9,en;q=0.8"
+timezone = "Europe/Paris"                # also the timezone of [schedule]
+sandbox = true                           # Chromium sandbox (on Ubuntu 24.04+ it needs deploy/apparmor/radar-chromium)
+
+[network]
+# true = never touch LinkedIn without the proxy of secrets.env. Set false to run from your own connection.
+require_proxy = true
+
+[schedule]
+# Runs happen at random intervals (minutes) inside these windows, local time.
+weekday_start = "08:00"
+weekday_end = "22:00"
+weekend_start = "09:30"
+weekend_end = "20:00"
+weekday_interval = [30, 60]
+weekend_interval = [80, 150]
+queries_per_run_weekday = 4
+queries_per_run_weekend = 3
+
+[search]
+fast_queries = []          # searched every run or two (see docs/search-playbook.md)
+fast_per_run = 3
+queries = []               # rotation: one or two of them per run
+sort = "relevance"         # "relevance" or "latest" (see the playbook before changing it)
+fast_sort = "relevance"
+date = "24h"               # "24h", "week" or "month"
+authors = "people"         # "people" = only posts by /in/ profiles reach the LLM; "all" = pages too
+read_feed = true           # also analyse the posts of the home feed read at the start of each run
+max_posts_per_query = 50
+max_scrolls = 16
+
+[filter]
+# Local pre-filter, before any LLM call. Text is compared lower-case, accents removed.
+# pass = not exclude_regex AND (an address @email_domains OR (role_terms|role_regex AND field_terms))
+role_terms = []            # whole words ("intern" does not match "international")
+role_regex = []
+field_terms = []           # word starts ("fund" matches "funds")
+email_domains = []         # substrings of e-mail domains ("examplebank" matches jane.doe@examplebank.com)
+exclude_regex = []
+
+[scoring]
+threshold = 30             # e-mail posts scored >= threshold
+models = ["gemini-3.5-flash-lite", "gemini-3.1-flash-lite", "gemini-3.8-flash", "gemini-flash-latest"]
+language = "English"       # language of the summary and reason written by the LLM
+profile = "A student looking for an internship."
+criteria = "Score 0-100: how useful is this post to find an internship?"
+closed_cap = 15            # a post that says the offer is closed or filled is capped at this score
+closed_regex = [
+  "^\\W*clotur",
+  "\\b(offre|poste|stage|recrutement|candidatures?|annonce)s?\\s+(est\\s+|sont\\s+|desormais\\s+)?(cloturee?s?|pourvue?s?|fermee?s?)\\b",
+  "\\b(edit|maj|update)\\s*:?\\s*(cloture|pourvu|closed|filled)",
+  "\\bposition (has been |is )?(now )?filled\\b",
+  "\\b(applications|role|position) (are |is )?(now )?closed\\b",
+  "\\bn'est plus disponible\\b",
+]
+
+[limits]
+llm_min_interval_s = 7     # pause between two LLM calls
+llm_daily_cap = 450
+llm_max_per_run = 25
+llm_retry_waits = [30, 60] # all models overloaded: retry after 30 s, then 60 s, within the run
+llm_retry_budget_s = 240   # beyond that, posts wait for the next run
+max_attempts = 10          # LLM attempts per post before giving up
+
+[health]
+zero_posts_alert_after = 3 # e-mail if 0 posts are found N runs in a row (LinkedIn changed its page?)
+
+[probe]
+min_gap_min = 40           # minimum time since the last LinkedIn session before a probe
+max_posts = 25
+max_scrolls = 10
+
+[email]
+to = ""                    # your address (or a list)
+from_name = "LinkedIn radar"
+smtp_env = ""              # optional path to a shared file with the SMTP_* keys (else secrets.env)

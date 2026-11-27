@@ -1,0 +1,7 @@
+[Unit]
+Description=linkedin-internship-radar weekly report
+
+[Service]
+Type=oneshot
+WorkingDirectory=@DIR@
+ExecStart=@DIR@/.venv/bin/python -m radar report

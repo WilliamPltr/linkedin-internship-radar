@@ -1,0 +1,9 @@
+config.local.toml
+secrets.env
+*.env
+!secrets.env.example
+data/
+browser-profile/
+.venv/
+__pycache__/
+*.pyc

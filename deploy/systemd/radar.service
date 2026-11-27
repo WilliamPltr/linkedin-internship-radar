@@ -1,0 +1,15 @@
+[Unit]
+Description=linkedin-internship-radar scheduler
+After=network-online.target
+
+[Service]
+Type=simple
+WorkingDirectory=@DIR@
+ExecStart=@DIR@/.venv/bin/python -m radar daemon
+Restart=always
+RestartSec=60
+MemoryMax=1500M
+Nice=5
+
+[Install]
+WantedBy=default.target

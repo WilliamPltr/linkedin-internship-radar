@@ -1,0 +1,9 @@
+# Lets the Playwright Chromium create user namespaces for its sandbox (Ubuntu 24.04+ blocks them otherwise:
+# "No usable sandbox"). Installed by deploy/install.sh with @HOME@ replaced, then: sudo apparmor_parser -r <file>
+abi <abi/4.0>,
+include <tunables/global>
+
+profile radar-chromium @HOME@/.cache/ms-playwright/chromium-*/chrome-linux*/chrome flags=(unconfined) {
+  userns,
+  include if exists <local/radar-chromium>
+}

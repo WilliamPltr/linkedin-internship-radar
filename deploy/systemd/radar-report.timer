@@ -1,0 +1,9 @@
+[Unit]
+Description=linkedin-internship-radar weekly report (Sunday evening)
+
+[Timer]
+OnCalendar=Sun 20:30
+Persistent=true
+
+[Install]
+WantedBy=timers.target
